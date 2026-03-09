@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - MedWiz Ops</title>
+  <meta name="description" content="MedWiz Ops Dashboard - Manage appointments, clients, and revenue in one place.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#0f766e',
+              dark: '#115e59',
+              light: '#14b8a6',
+            },
+            secondary: '#6366f1',
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .sidebar-link {
+      @apply flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors;
+    }
+    .sidebar-link.active {
+      @apply bg-primary/10 text-primary;
+    }
+    .dashboard-card {
+      @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+  
+  <!-- Dashboard Layout -->
+  <div class="min-h-screen flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 fixed h-full z-40 hidden lg:block">
+      <!-- Logo -->
+      <div class="h-16 flex items-center px-6 border-b border-gray-200">
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center">
+            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gray-900">MedWiz<span class="text-primary">Ops</span></span>
+        </a>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="p-4 space-y-1">
+        <a href="#" class="sidebar-link active">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="font-medium">Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i data-lucide="calendar" class="w-5 h-5"></i>
+          <span class="font-medium">Appointments</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="font-medium">Clients</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i data-lucide="credit-card" class="w-5 h-5"></i>
+          <span class="font-medium">Payments</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span class="font-medium">Analytics</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i data-lucide="message-square" class="w-5 h-5"></i>
+          <span class="font-medium">Messages</span>
+          <span class="ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">3</span>
+        </a>
+      </nav>
+      
+      <!-- Settings -->
+      <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+        <a href="#" class="sidebar-link">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+          <span class="font-medium">Settings</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+          <span class="font-medium">Back to Website</span>
+        </a>
+      </div>
+    </aside>
+    
+    <!-- Mobile Sidebar Toggle -->
+    <div class="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 z-40 flex items-center justify-between px-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center">
+          <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-lg font-bold text-gray-900">MedWiz<span class="text-primary">Ops</span></span>
+      </a>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100">
+        <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-50 p-6 lg:hidden">
+      <div class="flex justify-between items-center mb-8">
+        <span class="text-xl font-bold">Menu</span>
+        <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="space-y-2">
+        <a href="#" class="block py-3 px-4 rounded-lg bg-primary/10 text-primary font-medium">Dashboard</a>
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Appointments</a>
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Clients</a>
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Payments</a>
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Analytics</a>
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Messages</a>
+        <hr class="my-4">
+        <a href="#" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Settings</a>
+        <a href="index.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Back to Website</a>
+      </nav>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 pt-16 lg:pt-0">
+      
+      <!-- Header -->
+      <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30">
+        <!-- Search -->
+        <div class="flex-1 max-w-md">
+          <div class="relative">
+            <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2"></i>
+            <input type="text" placeholder="Search clients, appointments..."
+              class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+        </div>
+        
+        <!-- Right Actions -->
+        <div class="flex items-center space-x-4">
+          <!-- Notifications -->
+          <button class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <i data-lucide="bell" class="w-5 h-5 text-gray-600"></i>
+            <span class="notification-badge"></span>
+          </button>
+          
+          <!-- User Profile -->
+          <div class="flex items-center space-x-3">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-medium text-gray-900">Dr. Sarah Chen</p>
+              <p class="text-xs text-gray-500">Administrator</p>
+            </div>
+            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+              <span class="text-white font-medium">SC</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Dashboard Content -->
+      <div class="p-4 lg:p-8">
+        
+        <!-- Page Title -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
+          <div>
+            <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p class="text-gray-500 mt-1">Welcome back! Here's what's happening today.</p>
+          </div>
+          <div class="mt-4 sm:mt-0 flex space-x-3">
+            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center space-x-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Export</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors flex items-center space-x-2">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>New Appointment</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+          <div class="dashboard-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="calendar-check" class="w-6 h-6 text-primary"></i>
+              </div>
+              <span class="flex items-center text-green-600 text-sm font-medium">
+                <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                +12%
+              </span>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">24</p>
+            <p class="text-gray-500 text-sm">Today's Appointments</p>
+          </div>
+          
+          <div class="dashboard-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <span class="flex items-center text-green-600 text-sm font-medium">
+                <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                +8%
+              </span>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">156</p>
+            <p class="text-gray-500 text-sm">Total Clients</p>
+          </div>
+          
+          <div class="dashboard-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="dollar-sign" class="w-6 h-6 text-green-600"></i>
+              </div>
+              <span class="flex items-center text-green-600 text-sm font-medium">
+                <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                +18%
+              </span>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">$4,280</p>
+            <p class="text-gray-500 text-sm">Today's Revenue</p>
+          </div>
+          
+          <div class="dashboard-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="star" class="w-6 h-6 text-amber-600"></i>
+              </div>
+              <span class="flex items-center text-gray-500 text-sm font-medium">
+                <i data-lucide="minus" class="w-4 h-4 mr-1"></i>
+                0%
+              </span>
+            </div>
+            <p class="text-3xl font-bold text-gray-900">4.9</p>
+            <p class="text-gray-500 text-sm">Average Rating</p>
+          </div>
+        </div>
+        
+        <!-- Main Grid -->
+        <div class="grid lg:grid-cols-3 gap-6">
+          
+          <!-- Upcoming Appointments -->
+          <div class="lg:col-span-2 dashboard-card">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 class="text-lg font-bold text-gray-900">Upcoming Appointments</h2>
+              <a href="#" class="text-primary text-sm font-medium hover:text-primary-dark">View All</a>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4">
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="text-center">
+                      <p class="text-xs text-primary font-bold">MAR</p>
+                      <p class="text-lg font-bold text-primary">9</p>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">John Smith</p>
+                        <p class="text-sm text-gray-500">General Checkup • 9:00 AM</p>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Confirmed</span>
+                    </div>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="edit" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="more-vertical" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="text-center">
+                      <p class="text-xs text-secondary font-bold">MAR</p>
+                      <p class="text-lg font-bold text-secondary">9</p>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Maria Johnson</p>
+                        <p class="text-sm text-gray-500">Follow-up Visit • 10:30 AM</p>
+                      </div>
+                      <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-medium">Pending</span>
+                    </div>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="edit" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="more-vertical" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="text-center">
+                      <p class="text-xs text-accent font-bold">MAR</p>
+                      <p class="text-lg font-bold text-accent">9</p>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Robert Brown</p>
+                        <p class="text-sm text-gray-500">Consultation • 2:00 PM</p>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Confirmed</span>
+                    </div>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="edit" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="more-vertical" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="text-center">
+                      <p class="text-xs text-rose-600 font-bold">MAR</p>
+                      <p class="text-lg font-bold text-rose-600">9</p>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Emily Davis</p>
+                        <p class="text-sm text-gray-500">Annual Physical • 3:30 PM</p>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Confirmed</span>
+                    </div>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="edit" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                      <i data-lucide="more-vertical" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Side Panel -->
+          <div class="space-y-6">
+            
+            <!-- Notifications -->
+            <div class="dashboard-card">
+              <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-gray-900">Notifications</h2>
+                <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">3</span>
+              </div>
+              <div class="p-6">
+                <div class="space-y-4">
+                  <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900">Appointment confirmed</p>
+                      <p class="text-xs text-gray-500">John Smith - 9:00 AM</p>
+                      <p class="text-xs text-gray-400 mt-1">5 minutes ago</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="user-plus" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900">New client registered</p>
+                      <p class="text-xs text-gray-500">Michael Wilson</p>
+                      <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900">Payment pending</p>
+                      <p class="text-xs text-gray-500">Sarah Lee - $150.00</p>
+                      <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="dashboard-card">
+              <div class="p-6 border-b border-gray-100">
+                <h2 class="text-lg font-bold text-gray-900">Quick Actions</h2>
+              </div>
+              <div class="p-6">
+                <div class="grid grid-cols-2 gap-3">
+                  <button class="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors text-center">
+                    <i data-lucide="calendar-plus" class="w-6 h-6 text-primary mx-auto mb-2"></i>
+                    <span class="text-sm font-medium text-gray-700">New Appt</span>
+                  </button>
+                  <button class="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors text-center">
+                    <i data-lucide="user-plus" class="w-6 h-6 text-blue-600 mx-auto mb-2"></i>
+                    <span class="text-sm font-medium text-gray-700">Add Client</span>
+                  </button>
+                  <button class="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors text-center">
+                    <i data-lucide="file-text" class="w-6 h-6 text-amber-600 mx-auto mb-2"></i>
+                    <span class="text-sm font-medium text-gray-700">Invoice</span>
+                  </button>
+                  <button class="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors text-center">
+                    <i data-lucide="message-square" class="w-6 h-6 text-green-600 mx-auto mb-2"></i>
+                    <span class="text-sm font-medium text-gray-700">Message</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Revenue Chart & Recent Clients -->
+        <div class="grid lg:grid-cols-2 gap-6 mt-6">
+          
+          <!-- Revenue Chart -->
+          <div class="dashboard-card">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 class="text-lg font-bold text-gray-900">Revenue Overview</h2>
+              <select class="text-sm border border-gray-200 rounded-lg px-3 py-1 focus:outline-none focus:border-primary">
+                <option>This Week</option>
+                <option>This Month</option>
+                <option>This Year</option>
+              </select>
+            </div>
+            <div class="p-6">
+              <div class="flex items-end justify-between h-48 space-x-2">
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/20 rounded-t-lg chart-bar" style="height: 40%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Mon</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/30 rounded-t-lg chart-bar" style="height: 55%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Tue</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/40 rounded-t-lg chart-bar" style="height: 45%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Wed</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/50 rounded-t-lg chart-bar" style="height: 70%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Thu</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/60 rounded-t-lg chart-bar" style="height: 60%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Fri</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary/70 rounded-t-lg chart-bar" style="height: 85%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Sat</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-full bg-primary rounded-t-lg chart-bar" style="height: 75%"></div>
+                  <span class="text-xs text-gray-400 mt-2">Sun</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Total Revenue</p>
+                  <p class="text-2xl font-bold text-gray-900">$18,450</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-500">vs Last Week</p>
+                  <p class="text-green-600 font-medium flex items-center">
+                    <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                    +18%
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Recent Clients -->
+          <div class="dashboard-card">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 class="text-lg font-bold text-gray-900">Recent Clients</h2>
+              <a href="#" class="text-primary text-sm font-medium hover:text-primary-dark">View All</a>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                    <span class="text-primary font-semibold">JS</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">John Smith</p>
+                    <p class="text-sm text-gray-500">5 appointments</p>
+                  </div>
+                  <span class="text-sm text-gray-400">2 days ago</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+                    <span class="text-secondary font-semibold">MJ</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Maria Johnson</p>
+                    <p class="text-sm text-gray-500">3 appointments</p>
+                  </div>
+                  <span class="text-sm text-gray-400">3 days ago</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
+                    <span class="text-accent font-semibold">RB</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Robert Brown</p>
+                    <p class="text-sm text-gray-500">8 appointments</p>
+                  </div>
+                  <span class="text-sm text-gray-400">1 week ago</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center">
+                    <span class="text-rose-600 font-semibold">ED</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Emily Davis</p>
+                    <p class="text-sm text-gray-500">2 appointments</p>
+                  </div>
+                  <span class="text-sm text-gray-400">1 week ago</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <span class="text-green-600 font-semibold">MW</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Michael Wilson</p>
+                    <p class="text-sm text-gray-500">New client</p>
+                  </div>
+                  <span class="text-sm text-gray-400">Just now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Today's Schedule -->
+        <div class="dashboard-card mt-6">
+          <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-gray-900">Today's Schedule</h2>
+            <div class="flex space-x-2">
+              <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <i data-lucide="chevron-left" class="w-5 h-5 text-gray-500"></i>
+              </button>
+              <span class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">March 9, 2026</span>
+              <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <i data-lucide="chevron-right" class="w-5 h-5 text-gray-500"></i>
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="relative">
+              <!-- Timeline -->
+              <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+              
+              <div class="space-y-6">
+                <div class="relative flex items-start space-x-4">
+                  <div class="w-12 flex-shrink-0 text-right">
+                    <p class="text-sm font-medium text-gray-900">9:00</p>
+                    <p class="text-xs text-gray-500">AM</p>
+                  </div>
+                  <div class="w-3 h-3 bg-primary rounded-full mt-1.5 flex-shrink-0 relative z-10 border-2 border-white"></div>
+                  <div class="flex-1 bg-gray-50 rounded-xl p-4">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">John Smith</p>
+                        <p class="text-sm text-gray-500">General Checkup • 30 min</p>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Completed</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="relative flex items-start space-x-4">
+                  <div class="w-12 flex-shrink-0 text-right">
+                    <p class="text-sm font-medium text-gray-900">10:30</p>
+                    <p class="text-xs text-gray-500">AM</p>
+                  </div>
+                  <div class="w-3 h-3 bg-amber-500 rounded-full mt-1.5 flex-shrink-0 relative z-10 border-2 border-white"></div>
+                  <div class="flex-1 bg-amber-50 rounded-xl p-4 border border-amber-100">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Maria Johnson</p>
+                        <p class="text-sm text-gray-500">Follow-up Visit • 15 min</p>
+                      </div>
+                      <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-medium">In Progress</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="relative flex items-start space-x-4">
+                  <div class="w-12 flex-shrink-0 text-right">
+                    <p class="text-sm font-medium text-gray-900">2:00</p>
+                    <p class="text-xs text-gray-500">PM</p>
+                  </div>
+                  <div class="w-3 h-3 bg-gray-300 rounded-full mt-1.5 flex-shrink-0 relative z-10 border-2 border-white"></div>
+                  <div class="flex-1 bg-gray-50 rounded-xl p-4 opacity-70">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Robert Brown</p>
+                        <p class="text-sm text-gray-500">Consultation • 45 min</p>
+                      </div>
+                      <span class="px-3 py-1 bg-gray-200 text-gray-600 rounded-full text-xs font-medium">Upcoming</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="relative flex items-start space-x-4">
+                  <div class="w-12 flex-shrink-0 text-right">
+                    <p class="text-sm font-medium text-gray-900">3:30</p>
+                    <p class="text-xs text-gray-500">PM</p>
+                  </div>
+                  <div class="w-3 h-3 bg-gray-300 rounded-full mt-1.5 flex-shrink-0 relative z-10 border-2 border-white"></div>
+                  <div class="flex-1 bg-gray-50 rounded-xl p-4 opacity-70">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-gray-900">Emily Davis</p>
+                        <p class="text-sm text-gray-500">Annual Physical • 60 min</p>
+                      </div>
+                      <span class="px-3 py-1 bg-gray-200 text-gray-600 rounded-full text-xs font-medium">Upcoming</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+  
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

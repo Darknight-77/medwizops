@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - MedWiz Ops</title>
+  <meta name="description" content="Choose the perfect plan for your business. Start free and scale as you grow with MedWiz Ops.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#0f766e',
+              dark: '#115e59',
+              light: '#14b8a6',
+            },
+            secondary: '#6366f1',
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center">
+            <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold text-gray-900">MedWiz<span class="text-primary">Ops</span></span>
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="features.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Features</a>
+          <a href="solutions.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Solutions</a>
+          <a href="pricing.html" class="nav-link text-primary font-medium">Pricing</a>
+          <a href="about.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">About</a>
+          <a href="contact.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Contact</a>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="dashboard.html" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Dashboard</a>
+          <a href="contact.html" class="btn-primary px-5 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            Start Free Trial
+          </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-50 p-6 lg:hidden">
+    <div class="flex justify-between items-center mb-8">
+      <span class="text-xl font-bold">Menu</span>
+      <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="space-y-4">
+      <a href="features.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Features</a>
+      <a href="solutions.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Solutions</a>
+      <a href="pricing.html" class="block py-3 px-4 rounded-lg bg-primary/10 text-primary font-medium">Pricing</a>
+      <a href="about.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">About</a>
+      <a href="contact.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Contact</a>
+      <a href="dashboard.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Dashboard</a>
+      <hr class="my-4">
+      <a href="contact.html" class="block py-3 px-4 bg-primary text-white rounded-lg font-medium text-center">Start Free Trial</a>
+    </nav>
+  </div>
+  
+  <!-- Page Header -->
+  <section class="pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">Pricing</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+        Simple, Transparent <span class="text-primary">Pricing</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+        Choose the plan that fits your business. Start free and scale as you grow. No hidden fees, no surprises.
+      </p>
+      
+      <!-- Billing Toggle -->
+      <div class="flex items-center justify-center space-x-4">
+        <span class="text-gray-700 font-medium">Monthly</span>
+        <div id="pricing-toggle" class="toggle-switch"></div>
+        <span class="text-gray-700 font-medium">Yearly</span>
+        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Save 20%</span>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Pricing Cards -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Starter Plan -->
+        <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm card-hover">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Starter</h3>
+            <p class="text-gray-500">Perfect for solo practitioners</p>
+          </div>
+          <div class="mb-6">
+            <div class="flex items-baseline">
+              <span class="text-4xl font-bold text-gray-900 price-monthly">$29</span>
+              <span class="text-4xl font-bold text-gray-900 price-yearly" style="display: none;">$23</span>
+              <span class="text-gray-500 ml-2">/month</span>
+            </div>
+            <p class="text-sm text-gray-400 mt-1 price-yearly" style="display: none;">Billed annually</p>
+          </div>
+          <a href="contact.html" class="block w-full py-3 px-4 border-2 border-gray-200 text-gray-700 rounded-xl font-medium text-center hover:border-primary hover:text-primary transition-colors mb-8">
+            Start Free Trial
+          </a>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Up to 100 appointments/month</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">1 staff member</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">SMS & Email reminders</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Basic analytics</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Client management</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Mobile app access</span>
+            </li>
+            <li class="flex items-start space-x-3 opacity-40">
+              <i data-lucide="x" class="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-400">WhatsApp reminders</span>
+            </li>
+            <li class="flex items-start space-x-3 opacity-40">
+              <i data-lucide="x" class="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-400">Revenue tracking</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Professional Plan (Popular) -->
+        <div class="pricing-popular bg-white rounded-2xl p-8 border-2 border-primary shadow-lg card-hover relative">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Professional</h3>
+            <p class="text-gray-500">For growing practices</p>
+          </div>
+          <div class="mb-6">
+            <div class="flex items-baseline">
+              <span class="text-4xl font-bold text-gray-900 price-monthly">$79</span>
+              <span class="text-4xl font-bold text-gray-900 price-yearly" style="display: none;">$63</span>
+              <span class="text-gray-500 ml-2">/month</span>
+            </div>
+            <p class="text-sm text-gray-400 mt-1 price-yearly" style="display: none;">Billed annually</p>
+          </div>
+          <a href="contact.html" class="block w-full py-3 px-4 bg-primary text-white rounded-xl font-medium text-center hover:bg-primary-dark transition-colors mb-8">
+            Start Free Trial
+          </a>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600"><strong>Unlimited</strong> appointments</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Up to 5 staff members</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">SMS, Email & WhatsApp reminders</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Advanced analytics</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Client management</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Mobile app access</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Revenue tracking & invoicing</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Priority support</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Business Plan -->
+        <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm card-hover">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Business</h3>
+            <p class="text-gray-500">For multi-location practices</p>
+          </div>
+          <div class="mb-6">
+            <div class="flex items-baseline">
+              <span class="text-4xl font-bold text-gray-900 price-monthly">$199</span>
+              <span class="text-4xl font-bold text-gray-900 price-yearly" style="display: none;">$159</span>
+              <span class="text-gray-500 ml-2">/month</span>
+            </div>
+            <p class="text-sm text-gray-400 mt-1 price-yearly" style="display: none;">Billed annually</p>
+          </div>
+          <a href="contact.html" class="block w-full py-3 px-4 border-2 border-gray-200 text-gray-700 rounded-xl font-medium text-center hover:border-primary hover:text-primary transition-colors mb-8">
+            Contact Sales
+          </a>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600"><strong>Everything in Professional</strong></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Unlimited staff members</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Multiple locations</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Custom integrations</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Dedicated account manager</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">SSO & advanced security</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">Custom reporting</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span class="text-gray-600">24/7 phone support</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Feature Comparison -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Compare Plans
+        </h2>
+        <p class="text-lg text-gray-600">
+          See exactly what you get with each plan. All plans include a 14-day free trial.
+        </p>
+      </div>
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200">
+                <th class="text-left py-4 px-6 font-semibold text-gray-700">Features</th>
+                <th class="text-center py-4 px-6 font-semibold text-gray-700">Starter</th>
+                <th class="text-center py-4 px-6 font-semibold text-primary">Professional</th>
+                <th class="text-center py-4 px-6 font-semibold text-gray-700">Business</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Monthly Appointments</p>
+                </td>
+                <td class="text-center py-4 px-6 text-gray-600">100</td>
+                <td class="text-center py-4 px-6 text-primary font-medium">Unlimited</td>
+                <td class="text-center py-4 px-6 text-gray-600">Unlimited</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Staff Members</p>
+                </td>
+                <td class="text-center py-4 px-6 text-gray-600">1</td>
+                <td class="text-center py-4 px-6 text-primary font-medium">5</td>
+                <td class="text-center py-4 px-6 text-gray-600">Unlimited</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Locations</p>
+                </td>
+                <td class="text-center py-4 px-6 text-gray-600">1</td>
+                <td class="text-center py-4 px-6 text-primary font-medium">1</td>
+                <td class="text-center py-4 px-6 text-gray-600">Unlimited</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">SMS Reminders</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Email Reminders</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">WhatsApp Reminders</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Client Management</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Revenue Tracking</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Invoicing</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Analytics Dashboard</p>
+                </td>
+                <td class="text-center py-4 px-6 text-gray-600">Basic</td>
+                <td class="text-center py-4 px-6 text-primary font-medium">Advanced</td>
+                <td class="text-center py-4 px-6 text-gray-600">Custom</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Mobile App</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Calendar Sync</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Custom Integrations</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Support</p>
+                </td>
+                <td class="text-center py-4 px-6 text-gray-600">Email</td>
+                <td class="text-center py-4 px-6 text-primary font-medium">Priority</td>
+                <td class="text-center py-4 px-6 text-gray-600">24/7 Phone</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6">
+                  <p class="font-medium text-gray-900">Dedicated Account Manager</p>
+                </td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="x" class="w-5 h-5 text-gray-300 mx-auto"></i></td>
+                <td class="text-center py-4 px-6"><i data-lucide="check" class="w-5 h-5 text-green-500 mx-auto"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FAQ Section -->
+  <section class="py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-lg text-gray-600">
+          Got questions? We've got answers.
+        </p>
+      </div>
+      
+      <div class="space-y-4">
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">Can I switch plans at any time?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">Yes! You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">Is there a free trial?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">Yes, all plans come with a 14-day free trial. No credit card required to start. You can cancel anytime during the trial.</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">What payment methods do you accept?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers for annual Business plans.</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">Do you offer refunds?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">Yes, we offer a 30-day money-back guarantee. If you're not satisfied with MedWiz Ops, contact us within 30 days for a full refund.</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">Is my data secure?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">Absolutely. We use bank-level encryption, are HIPAA compliant, and never share your data with third parties. Your data is backed up daily.</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span class="font-medium text-gray-900">Do you offer discounts for nonprofits?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+          </button>
+          <div class="hidden px-6 pb-4">
+            <p class="text-gray-600">Yes! We offer a 20% discount for registered nonprofits and educational institutions. Contact our sales team to learn more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative bg-gradient-to-br from-primary to-primary-dark rounded-3xl p-12 lg:p-16 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        
+        <div class="relative z-10">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Still Have Questions?
+          </h2>
+          <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">
+            Our team is here to help you choose the right plan for your business. Get in touch for a personalized demo.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="contact.html" class="btn-primary inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white text-primary rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+              <span>Contact Sales</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="contact.html" class="inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white rounded-xl font-semibold border border-white/20 hover:bg-white/20 transition-colors">
+              <span>Book a Demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="index.html" class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center">
+              <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-xl font-bold">MedWiz<span class="text-primary-light">Ops</span></span>
+          </a>
+          <p class="text-gray-400 mb-6 max-w-sm">
+            Helping healthcare clinics and service businesses automate operations, reduce missed appointments, and grow revenue.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Product -->
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="features.html" class="text-gray-400 hover:text-white transition-colors">Features</a></li>
+            <li><a href="pricing.html" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="dashboard.html" class="text-gray-400 hover:text-white transition-colors">Dashboard</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Mobile App</a></li>
+          </ul>
+        </div>
+        
+        <!-- Solutions -->
+        <div>
+          <h4 class="font-semibold mb-4">Solutions</h4>
+          <ul class="space-y-3">
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Small Clinics</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Private Practice</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Salons & Spas</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Fitness Trainers</a></li>
+          </ul>
+        </div>
+        
+        <!-- Company -->
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">
+          © 2026 MedWiz Ops. All rights reserved.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+  
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

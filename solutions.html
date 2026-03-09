@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions - MedWiz Ops</title>
+  <meta name="description" content="Discover how MedWiz Ops helps small clinics, private practices, salons, and fitness trainers streamline their operations.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#0f766e',
+              dark: '#115e59',
+              light: '#14b8a6',
+            },
+            secondary: '#6366f1',
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center">
+            <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold text-gray-900">MedWiz<span class="text-primary">Ops</span></span>
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="features.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Features</a>
+          <a href="solutions.html" class="nav-link text-primary font-medium">Solutions</a>
+          <a href="pricing.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Pricing</a>
+          <a href="about.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">About</a>
+          <a href="contact.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Contact</a>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="dashboard.html" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Dashboard</a>
+          <a href="contact.html" class="btn-primary px-5 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            Start Free Trial
+          </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-50 p-6 lg:hidden">
+    <div class="flex justify-between items-center mb-8">
+      <span class="text-xl font-bold">Menu</span>
+      <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="space-y-4">
+      <a href="features.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Features</a>
+      <a href="solutions.html" class="block py-3 px-4 rounded-lg bg-primary/10 text-primary font-medium">Solutions</a>
+      <a href="pricing.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Pricing</a>
+      <a href="about.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">About</a>
+      <a href="contact.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Contact</a>
+      <a href="dashboard.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Dashboard</a>
+      <hr class="my-4">
+      <a href="contact.html" class="block py-3 px-4 bg-primary text-white rounded-lg font-medium text-center">Start Free Trial</a>
+    </nav>
+  </div>
+  
+  <!-- Page Header -->
+  <section class="pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">Solutions</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+        Built for Your <span class="text-primary">Industry</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+        Whether you run a clinic, salon, or fitness studio, MedWiz Ops has the tools you need to streamline operations and grow your business.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Solution 1: Small Clinics -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 bg-teal-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="stethoscope" class="w-4 h-4 text-teal-600"></i>
+            <span class="text-sm font-medium text-teal-600">Healthcare</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Small Clinics
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Streamline patient flow, reduce wait times, and improve care quality. MedWiz Ops helps small clinics operate like large healthcare systems without the complexity.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-teal-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Patient Flow Management</p>
+                <p class="text-gray-600">Optimize scheduling to minimize wait times and maximize throughput</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-teal-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Electronic Health Records</p>
+                <p class="text-gray-600">Secure digital records with easy access and updates</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-teal-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Insurance Integration</p>
+                <p class="text-gray-600">Streamline billing and insurance claims processing</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-teal-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">HIPAA Compliance</p>
+                <p class="text-gray-600">Built-in security features to protect patient data</p>
+              </div>
+            </li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            <span>Learn More</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-teal-600 px-6 py-4">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-semibold text-white">Today's Schedule</h4>
+                  <span class="px-3 py-1 bg-white/20 text-white rounded-full text-xs">12 Patients</span>
+                </div>
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
+                    <span class="text-teal-700 font-semibold">JD</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">John Davis</p>
+                    <p class="text-sm text-gray-500">Annual Physical • 9:00 AM</p>
+                  </div>
+                  <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Checked In</span>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <span class="text-blue-700 font-semibold">SM</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Sarah Miller</p>
+                    <p class="text-sm text-gray-500">Follow-up • 9:30 AM</p>
+                  </div>
+                  <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-medium">Waiting</span>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                    <span class="text-purple-700 font-semibold">RJ</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Robert Johnson</p>
+                    <p class="text-sm text-gray-500">Consultation • 10:00 AM</p>
+                  </div>
+                  <span class="px-3 py-1 bg-gray-200 text-gray-600 rounded-full text-xs font-medium">Upcoming</span>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl">
+                  <div class="w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center">
+                    <span class="text-rose-700 font-semibold">EW</span>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-gray-900">Emma Wilson</p>
+                    <p class="text-sm text-gray-500">Lab Results • 10:30 AM</p>
+                  </div>
+                  <span class="px-3 py-1 bg-gray-200 text-gray-600 rounded-full text-xs font-medium">Upcoming</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Solution 2: Private Practice -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gradient-to-r from-primary to-primary-dark px-6 py-8 text-center">
+                <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i data-lucide="user-md" class="w-10 h-10 text-white"></i>
+                </div>
+                <h4 class="text-xl font-bold text-white">Dr. Amanda Chen</h4>
+                <p class="text-primary-light">Family Medicine</p>
+              </div>
+              <div class="p-6">
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-primary">248</p>
+                    <p class="text-xs text-gray-500">Patients</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-primary">4.9</p>
+                    <p class="text-xs text-gray-500">Rating</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-primary">5</p>
+                    <p class="text-xs text-gray-500">Years</p>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="text-sm text-gray-600">This Month's Revenue</span>
+                    <span class="font-semibold text-gray-900">$18,450</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="text-sm text-gray-600">Appointments</span>
+                    <span class="font-semibold text-gray-900">87 completed</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="text-sm text-gray-600">No-Show Rate</span>
+                    <span class="font-semibold text-green-600">3.2%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="inline-flex items-center space-x-2 bg-blue-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="user-md" class="w-4 h-4 text-blue-600"></i>
+            <span class="text-sm font-medium text-blue-600">Private Practice</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Nurses & Private Practice
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Run your private practice efficiently with tools designed for independent healthcare providers. Focus on patient care while we handle the operations.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Personal Branding</p>
+                <p class="text-gray-600">Custom booking page with your logo and colors</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Flexible Scheduling</p>
+                <p class="text-gray-600">Set your own hours and availability preferences</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Direct Payments</p>
+                <p class="text-gray-600">Accept payments directly to your account</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Mobile Management</p>
+                <p class="text-gray-600">Manage your practice from anywhere with our mobile app</p>
+              </div>
+            </li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            <span>Learn More</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Solution 3: Salons & Barbers -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 bg-pink-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="scissors" class="w-4 h-4 text-pink-600"></i>
+            <span class="text-sm font-medium text-pink-600">Beauty & Wellness</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Salons & Barbers
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Keep your chairs full and your clients happy. MedWiz Ops helps beauty and grooming businesses manage appointments, staff, and payments effortlessly.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-pink-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Staff Management</p>
+                <p class="text-gray-600">Assign appointments to specific stylists or barbers</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-pink-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Service Menu</p>
+                <p class="text-gray-600">Display your services with prices and durations</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-pink-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Walk-in Management</p>
+                <p class="text-gray-600">Handle walk-ins alongside booked appointments</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-pink-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Product Sales</p>
+                <p class="text-gray-600">Track retail product sales alongside services</p>
+              </div>
+            </li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            <span>Learn More</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-pink-500 px-6 py-4">
+                <h4 class="font-semibold text-white">Style Studio - Staff Schedule</h4>
+              </div>
+              <div class="p-6">
+                <div class="space-y-4">
+                  <div class="border border-gray-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=100&h=100&fit=crop&crop=face" alt="Stylist" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                          <p class="font-medium text-gray-900">Lisa Chen</p>
+                          <p class="text-sm text-gray-500">Senior Stylist</p>
+                        </div>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Available</span>
+                    </div>
+                    <div class="flex space-x-2">
+                      <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">9:00 AM</span>
+                      <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded text-xs">10:30 AM - Booked</span>
+                      <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">12:00 PM</span>
+                    </div>
+                  </div>
+                  
+                  <div class="border border-gray-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Stylist" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                          <p class="font-medium text-gray-900">Marcus Johnson</p>
+                          <p class="text-sm text-gray-500">Barber</p>
+                        </div>
+                      </div>
+                      <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-medium">On Break</span>
+                    </div>
+                    <div class="flex space-x-2">
+                      <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">9:00 AM</span>
+                      <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">10:00 AM</span>
+                      <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded text-xs">11:00 AM - Booked</span>
+                    </div>
+                  </div>
+                  
+                  <div class="border border-gray-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Stylist" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                          <p class="font-medium text-gray-900">Emma Davis</p>
+                          <p class="text-sm text-gray-500">Color Specialist</p>
+                        </div>
+                      </div>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Available</span>
+                    </div>
+                    <div class="flex space-x-2">
+                      <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded text-xs">9:00 AM - Booked</span>
+                      <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded text-xs">2:00 PM - Booked</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Solution 4: Fitness Trainers -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gradient-to-r from-orange-500 to-red-500 px-6 py-4">
+                <h4 class="font-semibold text-white">FitPro Studio - Class Schedule</h4>
+              </div>
+              <div class="p-6">
+                <div class="space-y-4">
+                  <div class="flex items-center space-x-4 p-4 bg-orange-50 rounded-xl border-l-4 border-orange-500">
+                    <div class="w-14 h-14 bg-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="flame" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="font-bold text-gray-900">HIIT Blast</p>
+                      <p class="text-sm text-gray-500">Trainer: Mike T. • 6:00 AM</p>
+                      <div class="flex items-center mt-1">
+                        <div class="flex -space-x-2">
+                          <div class="w-6 h-6 bg-gray-300 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-400 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <span class="text-xs text-gray-500 ml-2">12/15 booked</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 bg-orange-500 text-white rounded-lg text-sm font-medium">$25</span>
+                  </div>
+                  
+                  <div class="flex items-center space-x-4 p-4 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+                    <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="waves" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="font-bold text-gray-900">Yoga Flow</p>
+                      <p class="text-sm text-gray-500">Trainer: Sarah L. • 7:30 AM</p>
+                      <div class="flex items-center mt-1">
+                        <div class="flex -space-x-2">
+                          <div class="w-6 h-6 bg-gray-300 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-400 rounded-full border-2 border-white"></div>
+                        </div>
+                        <span class="text-xs text-gray-500 ml-2">8/20 booked</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-500 text-white rounded-lg text-sm font-medium">$20</span>
+                  </div>
+                  
+                  <div class="flex items-center space-x-4 p-4 bg-purple-50 rounded-xl border-l-4 border-purple-500">
+                    <div class="w-14 h-14 bg-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="dumbbell" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="font-bold text-gray-900">Strength Training</p>
+                      <p class="text-sm text-gray-500">Trainer: Alex K. • 9:00 AM</p>
+                      <div class="flex items-center mt-1">
+                        <div class="flex -space-x-2">
+                          <div class="w-6 h-6 bg-gray-300 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-400 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-500 rounded-full border-2 border-white"></div>
+                          <div class="w-6 h-6 bg-gray-600 rounded-full border-2 border-white"></div>
+                        </div>
+                        <span class="text-xs text-gray-500 ml-2">Full</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 bg-purple-500 text-white rounded-lg text-sm font-medium">$30</span>
+                  </div>
+                  
+                  <div class="flex items-center space-x-4 p-4 bg-green-50 rounded-xl border-l-4 border-green-500">
+                    <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="bike" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="font-bold text-gray-900">Spin Class</p>
+                      <p class="text-sm text-gray-500">Trainer: Jenna M. • 5:00 PM</p>
+                      <div class="flex items-center mt-1">
+                        <div class="flex -space-x-2">
+                          <div class="w-6 h-6 bg-gray-300 rounded-full border-2 border-white"></div>
+                        </div>
+                        <span class="text-xs text-gray-500 ml-2">5/25 booked</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 bg-green-500 text-white rounded-lg text-sm font-medium">$22</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="inline-flex items-center space-x-2 bg-orange-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="dumbbell" class="w-4 h-4 text-orange-600"></i>
+            <span class="text-sm font-medium text-orange-600">Fitness</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Fitness Trainers
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Manage your classes, personal training sessions, and client progress all in one place. Keep your clients motivated and coming back for more.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-orange-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Class Management</p>
+                <p class="text-gray-600">Schedule group classes with capacity limits</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-orange-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Personal Training</p>
+                <p class="text-gray-600">One-on-one session booking and tracking</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-orange-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Progress Tracking</p>
+                <p class="text-gray-600">Log and monitor client fitness progress</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-orange-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Membership Management</p>
+                <p class="text-gray-600">Handle memberships, packages, and renewals</p>
+              </div>
+            </li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            <span>Learn More</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Benefits Section -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Benefits for Every Business
+        </h2>
+        <p class="text-lg text-gray-600">
+          No matter your industry, MedWiz Ops delivers measurable results that help your business thrive.
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="trending-up" class="w-8 h-8 text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Increase Revenue</h3>
+          <p class="text-gray-600">
+            Reduce no-shows by 70% and fill empty slots with our smart booking system. Average users see a 25% revenue increase.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="clock" class="w-8 h-8 text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Save Time</h3>
+          <p class="text-gray-600">
+            Automate repetitive tasks like reminders, scheduling, and follow-ups. Save 10+ hours per week on administrative work.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="heart" class="w-8 h-8 text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Happy Clients</h3>
+          <p class="text-gray-600">
+            Provide a seamless booking experience with 24/7 online scheduling and automatic reminders. Improve client satisfaction scores.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="shield-check" class="w-8 h-8 text-amber-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Stay Compliant</h3>
+          <p class="text-gray-600">
+            Built-in security and privacy features keep your client data safe and help you meet industry compliance requirements.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="smartphone" class="w-8 h-8 text-rose-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Work Anywhere</h3>
+          <p class="text-gray-600">
+            Manage your business from any device, anywhere. Our mobile app keeps you connected to your business on the go.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm card-hover text-center">
+          <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="headphones" class="w-8 h-8 text-teal-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
+          <p class="text-gray-600">
+            Our dedicated support team is always ready to help. Get assistance via chat, email, or phone whenever you need it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials by Industry -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Loved by Businesses Like Yours
+        </h2>
+        <p class="text-lg text-gray-600">
+          See how businesses across industries are transforming their operations with MedWiz Ops.
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="testimonial-card card-hover">
+          <div class="flex items-center space-x-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-700 text-sm mb-4">
+            "Our clinic's efficiency improved dramatically. No more double bookings or missed appointments."
+          </p>
+          <div class="flex items-center space-x-3">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop&crop=face" alt="Dr. Sarah" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Dr. Sarah Chen</p>
+              <p class="text-xs text-gray-500">Family Clinic</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card card-hover">
+          <div class="flex items-center space-x-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-700 text-sm mb-4">
+            "Running my private practice is so much easier now. I can focus on my patients, not paperwork."
+          </p>
+          <div class="flex items-center space-x-3">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face" alt="Michael" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Michael Torres</p>
+              <p class="text-xs text-gray-500">Physical Therapist</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card card-hover">
+          <div class="flex items-center space-x-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-700 text-sm mb-4">
+            "My clients love booking online. The reminders have cut my no-shows in half!"
+          </p>
+          <div class="flex items-center space-x-3">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" alt="Emma" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Emma Wilson</p>
+              <p class="text-xs text-gray-500">Salon Owner</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card card-hover">
+          <div class="flex items-center space-x-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-700 text-sm mb-4">
+            "Managing class schedules and memberships is a breeze. My clients are happier than ever."
+          </p>
+          <div class="flex items-center space-x-3">
+            <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=100&h=100&fit=crop&crop=face" alt="David" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">David Kim</p>
+              <p class="text-xs text-gray-500">Fitness Trainer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative bg-gradient-to-br from-primary to-primary-dark rounded-3xl p-12 lg:p-16 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        
+        <div class="relative z-10">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Ready to Transform Your Business?
+          </h2>
+          <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">
+            Join thousands of businesses that have streamlined their operations with MedWiz Ops. Start your free trial today.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="contact.html" class="btn-primary inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white text-primary rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+              <span>Start Free Trial</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="pricing.html" class="inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white rounded-xl font-semibold border border-white/20 hover:bg-white/20 transition-colors">
+              <span>View Pricing</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="index.html" class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center">
+              <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-xl font-bold">MedWiz<span class="text-primary-light">Ops</span></span>
+          </a>
+          <p class="text-gray-400 mb-6 max-w-sm">
+            Helping healthcare clinics and service businesses automate operations, reduce missed appointments, and grow revenue.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Product -->
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="features.html" class="text-gray-400 hover:text-white transition-colors">Features</a></li>
+            <li><a href="pricing.html" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="dashboard.html" class="text-gray-400 hover:text-white transition-colors">Dashboard</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Mobile App</a></li>
+          </ul>
+        </div>
+        
+        <!-- Solutions -->
+        <div>
+          <h4 class="font-semibold mb-4">Solutions</h4>
+          <ul class="space-y-3">
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Small Clinics</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Private Practice</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Salons & Spas</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Fitness Trainers</a></li>
+          </ul>
+        </div>
+        
+        <!-- Company -->
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">
+          © 2026 MedWiz Ops. All rights reserved.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+  
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

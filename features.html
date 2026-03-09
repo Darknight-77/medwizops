@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features - MedWiz Ops</title>
+  <meta name="description" content="Discover MedWiz Ops powerful features: appointment automation, client management, SMS reminders, analytics, and revenue tracking.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#0f766e',
+              dark: '#115e59',
+              light: '#14b8a6',
+            },
+            secondary: '#6366f1',
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center">
+            <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+          </div>
+          <span class="text-xl font-bold text-gray-900">MedWiz<span class="text-primary">Ops</span></span>
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="features.html" class="nav-link text-primary font-medium">Features</a>
+          <a href="solutions.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Solutions</a>
+          <a href="pricing.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Pricing</a>
+          <a href="about.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">About</a>
+          <a href="contact.html" class="nav-link text-gray-600 hover:text-gray-900 font-medium transition-colors">Contact</a>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="dashboard.html" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Dashboard</a>
+          <a href="contact.html" class="btn-primary px-5 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+            Start Free Trial
+          </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-50 p-6 lg:hidden">
+    <div class="flex justify-between items-center mb-8">
+      <span class="text-xl font-bold">Menu</span>
+      <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="space-y-4">
+      <a href="features.html" class="block py-3 px-4 rounded-lg bg-primary/10 text-primary font-medium">Features</a>
+      <a href="solutions.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Solutions</a>
+      <a href="pricing.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Pricing</a>
+      <a href="about.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">About</a>
+      <a href="contact.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Contact</a>
+      <a href="dashboard.html" class="block py-3 px-4 rounded-lg hover:bg-gray-50 font-medium">Dashboard</a>
+      <hr class="my-4">
+      <a href="contact.html" class="block py-3 px-4 bg-primary text-white rounded-lg font-medium text-center">Start Free Trial</a>
+    </nav>
+  </div>
+  
+  <!-- Page Header -->
+  <section class="pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">Features</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+        Everything You Need to <span class="text-primary">Succeed</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+        Powerful features designed to streamline your operations, save time, and help you deliver exceptional service to your clients.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Feature 1: Appointment Booking Automation -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 bg-blue-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="calendar-check" class="w-4 h-4 text-blue-600"></i>
+            <span class="text-sm font-medium text-blue-600">Scheduling</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Appointment Booking Automation
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Let your clients book appointments 24/7 with our intelligent scheduling system. No more phone tag, no more double bookings.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Online Booking Portal</p>
+                <p class="text-gray-600">Customizable booking page that matches your brand</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Smart Conflict Detection</p>
+                <p class="text-gray-600">Automatically prevents double bookings and scheduling conflicts</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Recurring Appointments</p>
+                <p class="text-gray-600">Set up recurring schedules for regular clients</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Buffer Time Settings</p>
+                <p class="text-gray-600">Add preparation and cleanup time between appointments</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <h4 class="font-semibold text-gray-700">Book Appointment</h4>
+              </div>
+              <div class="p-6 space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Select Service</label>
+                  <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option>General Consultation (30 min)</option>
+                    <option>Follow-up Visit (15 min)</option>
+                    <option>Complete Checkup (60 min)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+                  <div class="grid grid-cols-7 gap-2">
+                    <div class="text-center py-2 text-sm text-gray-500">Su</div>
+                    <div class="text-center py-2 text-sm text-gray-500">Mo</div>
+                    <div class="text-center py-2 text-sm text-gray-500">Tu</div>
+                    <div class="text-center py-2 text-sm text-gray-500">We</div>
+                    <div class="text-center py-2 text-sm text-gray-500">Th</div>
+                    <div class="text-center py-2 text-sm text-gray-500">Fr</div>
+                    <div class="text-center py-2 text-sm text-gray-500">Sa</div>
+                    <div class="text-center py-2 text-sm text-gray-400">28</div>
+                    <div class="text-center py-2 text-sm text-gray-900 hover:bg-gray-100 rounded cursor-pointer">29</div>
+                    <div class="text-center py-2 text-sm text-gray-900 hover:bg-gray-100 rounded cursor-pointer">30</div>
+                    <div class="text-center py-2 text-sm text-gray-900 hover:bg-gray-100 rounded cursor-pointer">31</div>
+                    <div class="text-center py-2 bg-primary text-white rounded-lg font-medium">1</div>
+                    <div class="text-center py-2 text-sm text-gray-900 hover:bg-gray-100 rounded cursor-pointer">2</div>
+                    <div class="text-center py-2 text-sm text-gray-900 hover:bg-gray-100 rounded cursor-pointer">3</div>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Available Times</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button class="px-3 py-2 border border-primary text-primary rounded-lg text-sm font-medium">9:00 AM</button>
+                    <button class="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:border-primary hover:text-primary">10:00 AM</button>
+                    <button class="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:border-primary hover:text-primary">11:00 AM</button>
+                    <button class="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:border-primary hover:text-primary">2:00 PM</button>
+                    <button class="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:border-primary hover:text-primary">3:00 PM</button>
+                    <button class="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:border-primary hover:text-primary">4:00 PM</button>
+                  </div>
+                </div>
+                <button class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors">
+                  Confirm Booking
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Feature 2: Client Management -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <h4 class="font-semibold text-gray-700">Client Profile</h4>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active</span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center space-x-4 mb-6">
+                  <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                    <span class="text-primary text-xl font-bold">JD</span>
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-gray-900">Jane Doe</h5>
+                    <p class="text-sm text-gray-500">Patient since Jan 2023</p>
+                    <div class="flex items-center space-x-2 mt-1">
+                      <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                      <span class="text-sm text-gray-600">VIP Client</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div class="flex items-center space-x-3">
+                    <i data-lucide="mail" class="w-5 h-5 text-gray-400"></i>
+                    <span class="text-gray-700">jane.doe@email.com</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <i data-lucide="phone" class="w-5 h-5 text-gray-400"></i>
+                    <span class="text-gray-700">+1 (555) 123-4567</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-gray-400"></i>
+                    <span class="text-gray-700">123 Main St, New York, NY</span>
+                  </div>
+                </div>
+                <hr class="my-6">
+                <div>
+                  <h6 class="font-semibold text-gray-700 mb-3">Recent Visits</h6>
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <span class="text-sm text-gray-700">General Checkup</span>
+                      <span class="text-sm text-gray-500">Feb 15, 2026</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <span class="text-sm text-gray-700">Follow-up</span>
+                      <span class="text-sm text-gray-500">Jan 28, 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="inline-flex items-center space-x-2 bg-purple-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+            <span class="text-sm font-medium text-purple-600">CRM</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Patient & Client Management
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Keep all your client information organized and accessible. Build stronger relationships with comprehensive profiles and history tracking.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Complete Client Profiles</p>
+                <p class="text-gray-600">Store contact info, medical history, preferences, and notes</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Visit History</p>
+                <p class="text-gray-600">Track all past appointments, treatments, and interactions</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Document Storage</p>
+                <p class="text-gray-600">Securely upload and manage client documents and files</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Client Segmentation</p>
+                <p class="text-gray-600">Group clients by type, status, or custom tags</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Feature 3: SMS & WhatsApp Reminders -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 bg-green-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="message-square" class="w-4 h-4 text-green-600"></i>
+            <span class="text-sm font-medium text-green-600">Communication</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            SMS & WhatsApp Reminders
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Reduce no-shows by up to 70% with automated reminders. Your clients receive timely notifications via their preferred channel.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Automated Reminders</p>
+                <p class="text-gray-600">Send reminders 24 hours, 2 hours, or custom time before appointments</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Two-Way Messaging</p>
+                <p class="text-gray-600">Clients can confirm, reschedule, or cancel via reply</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Custom Templates</p>
+                <p class="text-gray-600">Personalize messages with your branding and tone</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Multi-Channel Support</p>
+                <p class="text-gray-600">SMS, WhatsApp, and email notifications</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-6 max-w-sm mx-auto">
+              <div class="space-y-4">
+                <!-- WhatsApp Message -->
+                <div class="flex items-start space-x-3">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <div class="bg-green-50 rounded-2xl rounded-tl-none p-4 max-w-xs">
+                    <p class="text-sm text-gray-800">
+                      <strong>Hi Sarah!</strong> This is a reminder about your appointment tomorrow at <strong>10:00 AM</strong> with Dr. Chen.
+                    </p>
+                    <p class="text-sm text-gray-600 mt-2">Reply CONFIRM to confirm or RESCHEDULE to change.</p>
+                    <p class="text-xs text-gray-400 mt-2">Sent via WhatsApp</p>
+                  </div>
+                </div>
+                
+                <!-- SMS Message -->
+                <div class="flex items-start space-x-3">
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <div class="bg-blue-50 rounded-2xl rounded-tl-none p-4 max-w-xs">
+                    <p class="text-sm text-gray-800">
+                      MedWiz Ops: Your appointment with Style Studio is in 2 hours (3:00 PM). See you soon!
+                    </p>
+                    <p class="text-xs text-gray-400 mt-2">Sent via SMS</p>
+                  </div>
+                </div>
+                
+                <!-- Confirmation -->
+                <div class="flex items-start space-x-3 justify-end">
+                  <div class="bg-gray-100 rounded-2xl rounded-tr-none p-4 max-w-xs">
+                    <p class="text-sm text-gray-800">
+                      CONFIRM
+                    </p>
+                  </div>
+                  <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-white text-sm font-medium">S</span>
+                  </div>
+                </div>
+                
+                <!-- Auto Response -->
+                <div class="flex items-start space-x-3">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <div class="bg-green-50 rounded-2xl rounded-tl-none p-4 max-w-xs">
+                    <p class="text-sm text-gray-800">
+                      ✅ Thank you! Your appointment for tomorrow at 10:00 AM is confirmed. We'll see you then!
+                    </p>
+                    <p class="text-xs text-gray-400 mt-2">Auto-reply</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Feature 4: Analytics Dashboard -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <h4 class="font-semibold text-gray-700">Analytics Overview</h4>
+              </div>
+              <div class="p-6 space-y-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-teal-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Total Revenue</p>
+                    <p class="text-2xl font-bold text-primary">$24,580</p>
+                    <p class="text-xs text-green-600 flex items-center mt-1">
+                      <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i>
+                      +18% vs last month
+                    </p>
+                  </div>
+                  <div class="bg-blue-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Appointments</p>
+                    <p class="text-2xl font-bold text-blue-600">342</p>
+                    <p class="text-xs text-green-600 flex items-center mt-1">
+                      <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i>
+                      +12% vs last month
+                    </p>
+                  </div>
+                </div>
+                
+                <!-- Chart -->
+                <div>
+                  <h5 class="text-sm font-semibold text-gray-700 mb-4">Revenue Trend</h5>
+                  <div class="flex items-end justify-between h-32 space-x-2">
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary/20 rounded-t-lg chart-bar" style="height: 45%"></div>
+                      <span class="text-xs text-gray-400 mt-2">Jan</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary/30 rounded-t-lg chart-bar" style="height: 60%"></div>
+                      <span class="text-xs text-gray-400 mt-2">Feb</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary/40 rounded-t-lg chart-bar" style="height: 55%"></div>
+                      <span class="text-xs text-gray-400 mt-2">Mar</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary/50 rounded-t-lg chart-bar" style="height: 75%"></div>
+                      <span class="text-xs text-gray-400 mt-2">Apr</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary/60 rounded-t-lg chart-bar" style="height: 70%"></div>
+                      <span class="text-xs text-gray-400 mt-2">May</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                      <div class="w-full bg-primary rounded-t-lg chart-bar" style="height: 90%"></div>
+                      <span class="text-xs text-gray-400 mt-2">Jun</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Metrics -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100">
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900">94%</p>
+                    <p class="text-xs text-gray-500">Show Rate</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900">4.8</p>
+                    <p class="text-xs text-gray-500">Avg Rating</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900">156</p>
+                    <p class="text-xs text-gray-500">New Clients</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="inline-flex items-center space-x-2 bg-amber-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-600"></i>
+            <span class="text-sm font-medium text-amber-600">Analytics</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Analytics Dashboard
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Make data-driven decisions with real-time insights into your business performance. Track key metrics and identify growth opportunities.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Real-Time Metrics</p>
+                <p class="text-gray-600">Monitor appointments, revenue, and client activity in real-time</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Custom Reports</p>
+                <p class="text-gray-600">Generate detailed reports for any time period</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Visual Charts</p>
+                <p class="text-gray-600">Beautiful charts and graphs to visualize your data</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Export & Share</p>
+                <p class="text-gray-600">Export reports as PDF or Excel, share with your team</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Feature 5: Revenue Tracking -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 bg-rose-50 px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="credit-card" class="w-4 h-4 text-rose-600"></i>
+            <span class="text-sm font-medium text-rose-600">Finance</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Revenue Tracking
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Stay on top of your finances with comprehensive revenue tracking. Monitor payments, generate invoices, and analyze your financial performance.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Payment Tracking</p>
+                <p class="text-gray-600">Record and track all payments with automatic status updates</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Invoice Generation</p>
+                <p class="text-gray-600">Create professional invoices with your branding in seconds</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Revenue Analytics</p>
+                <p class="text-gray-600">Track revenue trends, identify peak periods, and forecast growth</p>
+              </div>
+            </li>
+            <li class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">Multiple Payment Methods</p>
+                <p class="text-gray-600">Accept cash, card, and online payments</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+              <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <h4 class="font-semibold text-gray-700">Recent Transactions</h4>
+                <button class="text-sm text-primary font-medium">View All</button>
+              </div>
+              <div class="p-6">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                      <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="arrow-down-left" class="w-5 h-5 text-green-600"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium text-gray-900">Payment Received</p>
+                        <p class="text-sm text-gray-500">John Smith - General Checkup</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-bold text-green-600">+$150.00</p>
+                      <p class="text-xs text-gray-400">Today, 9:30 AM</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                      <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="arrow-down-left" class="w-5 h-5 text-green-600"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium text-gray-900">Payment Received</p>
+                        <p class="text-sm text-gray-500">Maria Johnson - Follow-up</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-bold text-green-600">+$85.00</p>
+                      <p class="text-xs text-gray-400">Today, 10:45 AM</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                      <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium text-gray-900">Pending Payment</p>
+                        <p class="text-sm text-gray-500">Robert Brown - Consultation</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-bold text-amber-600">$200.00</p>
+                      <p class="text-xs text-gray-400">Today, 2:00 PM</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                      <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="arrow-down-left" class="w-5 h-5 text-green-600"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium text-gray-900">Payment Received</p>
+                        <p class="text-sm text-gray-500">Lisa Davis - Treatment</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-bold text-green-600">+$320.00</p>
+                      <p class="text-xs text-gray-400">Yesterday</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-gray-100">
+                  <div class="flex items-center justify-between">
+                    <span class="text-gray-600">Today's Total</span>
+                    <span class="text-2xl font-bold text-gray-900">$435.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- All Features Grid -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          And There's More
+        </h2>
+        <p class="text-lg text-gray-600">
+          Discover all the features that make MedWiz Ops the complete solution for your business.
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="shield-check" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">HIPAA Compliant</h4>
+          <p class="text-sm text-gray-600">Enterprise-grade security and privacy protection</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="calendar-sync" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Calendar Sync</h4>
+          <p class="text-sm text-gray-600">Sync with Google, Outlook, and Apple Calendar</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="users-2" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Team Management</h4>
+          <p class="text-sm text-gray-600">Add staff members with role-based permissions</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="gift" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Loyalty Program</h4>
+          <p class="text-sm text-gray-600">Reward repeat clients with points and discounts</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="file-text" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Forms & Intake</h4>
+          <p class="text-sm text-gray-600">Digital intake forms and questionnaires</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="globe" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Multi-Location</h4>
+          <p class="text-sm text-gray-600">Manage multiple locations from one account</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="zap" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">Integrations</h4>
+          <p class="text-sm text-gray-600">Connect with 50+ popular tools and services</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 border border-gray-100 card-hover">
+          <i data-lucide="headphones" class="w-8 h-8 text-primary mb-4"></i>
+          <h4 class="font-semibold text-gray-900 mb-2">24/7 Support</h4>
+          <p class="text-sm text-gray-600">Round-the-clock customer support via chat & email</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative bg-gradient-to-br from-primary to-primary-dark rounded-3xl p-12 lg:p-16 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        
+        <div class="relative z-10">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Ready to Experience These Features?
+          </h2>
+          <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">
+            Start your free 14-day trial today. No credit card required.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="contact.html" class="btn-primary inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white text-primary rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+              <span>Start Free Trial</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="pricing.html" class="inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white rounded-xl font-semibold border border-white/20 hover:bg-white/20 transition-colors">
+              <span>View Pricing</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="index.html" class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center">
+              <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-xl font-bold">MedWiz<span class="text-primary-light">Ops</span></span>
+          </a>
+          <p class="text-gray-400 mb-6 max-w-sm">
+            Helping healthcare clinics and service businesses automate operations, reduce missed appointments, and grow revenue.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Product -->
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="features.html" class="text-gray-400 hover:text-white transition-colors">Features</a></li>
+            <li><a href="pricing.html" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="dashboard.html" class="text-gray-400 hover:text-white transition-colors">Dashboard</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Mobile App</a></li>
+          </ul>
+        </div>
+        
+        <!-- Solutions -->
+        <div>
+          <h4 class="font-semibold mb-4">Solutions</h4>
+          <ul class="space-y-3">
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Small Clinics</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Private Practice</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Salons & Spas</a></li>
+            <li><a href="solutions.html" class="text-gray-400 hover:text-white transition-colors">Fitness Trainers</a></li>
+          </ul>
+        </div>
+        
+        <!-- Company -->
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">
+          © 2026 MedWiz Ops. All rights reserved.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+  
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
